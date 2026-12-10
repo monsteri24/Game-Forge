@@ -1,39 +1,29 @@
 # Forge
 
-Forge is an experimental 3D game-development editor.
+Forge is an experimental native Windows x64 3D scene editor written in Go.
 
-## Getting started
+## Download
 
-Download this repository and open `index.html` in a modern desktop browser (Edge, Chrome or Firefox). No dependencies, server or installation are required.
+The Windows build is published through [GitHub Releases](https://github.com/monsteri24/Game-Forge/releases). Download Forge.exe from the release assets when available and open it directly on Windows. The [Actions page](https://github.com/monsteri24/Game-Forge/actions) shows the build and publishing status.
 
-## Version 0.1.0
+## Features
 
-- Perspective 3D viewport with orbit, pan and zoom.
-- Explorer: create cubes, spheres and planes; select, duplicate and delete objects.
-- Inspector: edit position, rotation, scale, color, name and anchor metadata.
-- Animator: a 10-second timeline with transform keyframes and linear interpolation.
-- Scripting panel: store source text on objects, with Lua, Python, C#, C and C++ language labels.
-- Undo/redo, local JSON project export and import.
-- Dark editor UI.
+- Perspective 3D viewport with orbit, pan and zoom
+- Explorer and inspector, cube/sphere/plane primitives
+- Move, rotate, scale, duplicate, delete
+- Keyframe timeline and animation preview
+- Script source editor, undo/redo and local JSON projects
 
-## Controls
+## Build from source
 
-| Key / action | Function |
-| --- | --- |
-| Drag viewport | Orbit |
-| Shift + drag | Pan |
-| Mouse wheel | Zoom |
-| E / R / T | Move / rotate / scale tool |
-| Drag object with tool active | Transform |
-| Ctrl+D | Duplicate |
-| Delete | Delete selected |
-| Ctrl+Z / Ctrl+Y | Undo / redo |
-| Ctrl+S | Export project |
-| Escape | Select mode |
+With Go 1.23 installed, run the following in a Windows terminal from the repository root:
 
-To animate: select an object, set its transform and add a key at time 0. Move the timeline to another time, edit the transform, then add a second key. Play to preview interpolation.
+```
+go build -trimpath -ldflags="-s -w -H=windowsgui" -o Forge.exe native/main.go
+```
 
-## Current limitations
+The previous browser prototype remains in index.html for reference. It is not the native application. Native and browser project formats differ.
 
-This is a browser-based prototype, not a full native game engine. The renderer uses Canvas 2D with 3D projection and approximate depth sorting. The scripting panel stores source text but does not execute it. Anchor is metadata, not simulated physics. Mesh editing, extrusion, game runtime, terminal commands, native executable packaging and AI assistant are not included. No browser runtime test has been completed yet.
+## Limitations
 
+This is a prototype. Script execution, actual physics simulation, mesh editing and an AI assistant are not included. Native Windows runtime testing has not been performed.
